@@ -1,0 +1,266 @@
+.audit-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.audit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.audit-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.primary-btn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.audit-overview {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-lg);
+}
+
+.health-gauge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.gauge-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin-bottom: var(--spacing-md);
+}
+
+.gauge-score {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.score-label {
+    font-size: 0.9rem;
+    color: var(--status-success);
+    font-weight: 600;
+}
+
+.circular-chart {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 250px;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: var(--bg-input);
+    stroke-width: 2.5;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke: var(--status-success);
+    animation: progress 1s ease-out forwards;
+}
+
+@keyframes progress {
+    0% {
+        stroke-dasharray: 0 100;
+    }
+}
+
+.crawl-info {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.issues-summary-card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    height: 100%;
+}
+
+.issue-stat {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: var(--spacing-md);
+    position: relative;
+}
+
+/* Adjust layout for stat label and progress bar */
+.issue-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.issue-stat .stat-label {
+    font-weight: 500;
+}
+
+.issue-stat .stat-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-count.error {
+    color: var(--status-error);
+}
+
+.stat-count.warning {
+    color: var(--status-warning);
+}
+
+.stat-count.notice {
+    color: var(--status-info);
+}
+
+.progress-bar {
+    height: 8px;
+    background-color: var(--bg-input);
+    border-radius: var(--radius-full);
+    width: 100%;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+}
+
+.fill.error {
+    background-color: var(--status-error);
+}
+
+.fill.warning {
+    background-color: var(--status-warning);
+}
+
+.fill.notice {
+    background-color: var(--status-info);
+}
+
+.issues-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.issue-item {
+    display: flex;
+    align-items: flex-start;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: var(--spacing-md);
+}
+
+.issue-item:last-child {
+    border-bottom: none;
+}
+
+.issue-icon {
+    padding: 8px;
+    border-radius: var(--radius-md);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.issue-icon.error {
+    color: var(--status-error);
+    background-color: rgba(255, 61, 87, 0.1);
+}
+
+.issue-icon.warning {
+    color: var(--status-warning);
+    background-color: rgba(255, 162, 52, 0.1);
+}
+
+.issue-icon.notice {
+    color: var(--status-info);
+    background-color: rgba(0, 153, 255, 0.1);
+}
+
+.issue-details {
+    flex: 1;
+}
+
+.issue-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.issue-main h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.issue-count {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.issue-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.fix-btn {
+    background: none;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+.fix-btn:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .audit-overview {
+        grid-template-columns: 1fr;
+    }
+}

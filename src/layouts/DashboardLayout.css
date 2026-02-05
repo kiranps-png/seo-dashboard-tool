@@ -1,0 +1,31 @@
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 250px;
+    /* Sidebar width */
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* Prevents overflow issues */
+    transition: margin-left 0.3s ease;
+}
+
+.page-content {
+    padding: var(--spacing-xl);
+    flex: 1;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 64px;
+    }
+
+    .page-content {
+        padding: var(--spacing-md);
+    }
+}
